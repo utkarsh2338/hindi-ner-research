@@ -1,0 +1,22 @@
+{
+  "total_error_rows": 723,
+  "by_category": {
+    "type_confusion": 44,
+    "false_positive": 289,
+    "missed": 133,
+    "boundary": 133,
+    "boundary_and_type": 40,
+    "json_error": 80,
+    "spelling_or_hallucination": 4
+  },
+  "multiword_by_category": {
+    "false_positive": 110,
+    "missed": 48,
+    "boundary": 133,
+    "boundary_and_type": 40,
+    "json_error": 75,
+    "type_confusion": 16,
+    "spelling_or_hallucination": 1
+  },
+  "multiword_total": 423
+}

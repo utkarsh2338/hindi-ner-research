@@ -1,0 +1,184 @@
+{
+  "strict": {
+    "PER": {
+      "precision": 0.7303370786516854,
+      "recall": 0.08227848101265822,
+      "f1": 0.14789533560864618,
+      "tp": 65,
+      "fp": 24,
+      "fn": 725,
+      "support": 790
+    },
+    "ORG": {
+      "precision": 0.36585365853658536,
+      "recall": 0.02857142857142857,
+      "f1": 0.05300353356890459,
+      "tp": 15,
+      "fp": 26,
+      "fn": 510,
+      "support": 525
+    },
+    "LOC": {
+      "precision": 0.43243243243243246,
+      "recall": 0.026058631921824105,
+      "f1": 0.049155145929339485,
+      "tp": 16,
+      "fp": 21,
+      "fn": 598,
+      "support": 614
+    },
+    "overall_micro": {
+      "precision": 0.5748502994011976,
+      "recall": 0.049766718506998445,
+      "f1": 0.0916030534351145,
+      "tp": 96,
+      "fp": 71,
+      "fn": 1833,
+      "support": 1929
+    },
+    "overall_macro": {
+      "precision": 0.5095410565402344,
+      "recall": 0.0456361805019703,
+      "f1": 0.08335133836896341
+    }
+  },
+  "lenient_salvaged": {
+    "PER": {
+      "precision": 0.45294117647058824,
+      "recall": 0.09746835443037975,
+      "f1": 0.16041666666666668,
+      "tp": 77,
+      "fp": 93,
+      "fn": 713,
+      "support": 790
+    },
+    "ORG": {
+      "precision": 0.26732673267326734,
+      "recall": 0.05142857142857143,
+      "f1": 0.08626198083067092,
+      "tp": 27,
+      "fp": 74,
+      "fn": 498,
+      "support": 525
+    },
+    "LOC": {
+      "precision": 0.23076923076923078,
+      "recall": 0.05863192182410423,
+      "f1": 0.09350649350649351,
+      "tp": 36,
+      "fp": 120,
+      "fn": 578,
+      "support": 614
+    },
+    "overall_micro": {
+      "precision": 0.32786885245901637,
+      "recall": 0.07257646448937273,
+      "f1": 0.11884550084889643,
+      "tp": 140,
+      "fp": 287,
+      "fn": 1789,
+      "support": 1929
+    },
+    "overall_macro": {
+      "precision": 0.31701237997102877,
+      "recall": 0.06917628256101847,
+      "f1": 0.11339504700127705
+    }
+  },
+  "json_validity": {
+    "n_outputs": 867,
+    "n_strict_valid": 89,
+    "n_invalid": 778,
+    "invalid_rate": 0.8973,
+    "error_code_counts": {
+      "markdown_fence": 756,
+      "top_level_not_object": 636,
+      "json_syntax": 14,
+      "extra_text": 11,
+      "missing_entities_key": 10,
+      "invalid_type": 3,
+      "missing_type": 1
+    },
+    "valid_outputs_with_empty_entities": 24,
+    "gold_rows_with_empty_entities": 124,
+    "predicted_entities_not_substring_of_sentence": 7,
+    "predicted_entities_total": 167
+  },
+  "inference_cost": {
+    "total_generation_seconds": 384.34,
+    "avg_seconds_per_sentence": 0.4433,
+    "avg_prompt_tokens": 164.11,
+    "avg_generated_tokens": 48.89,
+    "avg_tokenizer_tokens_per_test_sentence_all_rows": 47.34,
+    "avg_tokenizer_tokens_per_nonempty_test_sentence": 47.51
+  },
+  "bootstrap_strict": {
+    "PER": {
+      "point": 0.14789533560864618,
+      "lo": 0.1026783422557935,
+      "hi": 0.20043231628908537
+    },
+    "ORG": {
+      "point": 0.05300353356890459,
+      "lo": 0.022217125382262996,
+      "hi": 0.08898129375662282
+    },
+    "LOC": {
+      "point": 0.049155145929339485,
+      "lo": 0.024497642398655723,
+      "hi": 0.07668993865030674
+    },
+    "micro_f1": {
+      "point": 0.0916030534351145,
+      "lo": 0.06719430317222203,
+      "hi": 0.11940540465804372
+    },
+    "micro_precision": {
+      "point": 0.5748502994011976,
+      "lo": 0.4873292804796802,
+      "hi": 0.6666666666666666
+    },
+    "micro_recall": {
+      "point": 0.049766718506998445,
+      "lo": 0.035705266955266955,
+      "hi": 0.06612231020802144
+    },
+    "_meta": {
+      "n_boot": 1000,
+      "seed": 12345,
+      "unit": "sentence"
+    }
+  },
+  "run": {
+    "name": "zero_shot",
+    "model": "Qwen/Qwen3.5-0.8B",
+    "shots": null,
+    "device": {
+      "device": "cuda",
+      "name": "Tesla T4",
+      "total_memory_gb": 15.64,
+      "bf16_supported": true,
+      "compute_capability": "7.5"
+    },
+    "wall_seconds_this_session": 385.1,
+    "config": {
+      "model": "Qwen/Qwen3.5-0.8B",
+      "test_file": "data/processed/test.jsonl",
+      "shot_pool": "data/processed/train_clean_20000.jsonl",
+      "runs": [
+        {
+          "name": "zero_shot",
+          "shots": 0
+        },
+        {
+          "name": "few_shot",
+          "shots": 3
+        }
+      ],
+      "shot_seed": 0,
+      "batch_size": 32,
+      "max_new_tokens": 192,
+      "output_dir": "results/baseline"
+    }
+  }
+}

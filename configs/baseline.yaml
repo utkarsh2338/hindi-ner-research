@@ -1,0 +1,13 @@
+# Part 1 baseline: pretrained model, no fine-tuning, untouched test split
+model: Qwen/Qwen3.5-0.8B
+test_file: data/processed/test.jsonl
+shot_pool: data/processed/train_clean_20000.jsonl   # demonstrations come from TRAIN only
+runs:
+  - name: zero_shot
+    shots: 0
+  - name: few_shot
+    shots: 3
+shot_seed: 0
+batch_size: 8
+max_new_tokens: 192
+output_dir: results/baseline

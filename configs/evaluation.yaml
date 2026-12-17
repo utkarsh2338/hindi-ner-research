@@ -1,0 +1,10 @@
+# Scoring policy shared by every model
+test_file: data/processed/test.jsonl
+json_policy: strict          # invalid output => no predicted entities (all gold = false negatives)
+also_report: lenient         # salvaged entities from invalid outputs, diagnostics only
+matching: exact_text_and_type
+duplicates: multiset         # repeated predictions are not de-duplicated
+bootstrap:
+  resamples: 1000
+  seed: 12345
+  ci: 0.95

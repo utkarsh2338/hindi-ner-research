@@ -1,0 +1,192 @@
+{
+  "strict": {
+    "PER": {
+      "precision": 0.35597826086956524,
+      "recall": 0.49746835443037973,
+      "f1": 0.41499472016895467,
+      "tp": 393,
+      "fp": 711,
+      "fn": 397,
+      "support": 790
+    },
+    "ORG": {
+      "precision": 0.2440677966101695,
+      "recall": 0.5485714285714286,
+      "f1": 0.3378299120234604,
+      "tp": 288,
+      "fp": 892,
+      "fn": 237,
+      "support": 525
+    },
+    "LOC": {
+      "precision": 0.2920738327904452,
+      "recall": 0.4381107491856677,
+      "f1": 0.3504885993485342,
+      "tp": 269,
+      "fp": 652,
+      "fn": 345,
+      "support": 614
+    },
+    "overall_micro": {
+      "precision": 0.296411856474259,
+      "recall": 0.4924831518921721,
+      "f1": 0.3700818075574601,
+      "tp": 950,
+      "fp": 2255,
+      "fn": 979,
+      "support": 1929
+    },
+    "overall_macro": {
+      "precision": 0.29737329675672663,
+      "recall": 0.494716844062492,
+      "f1": 0.36777107718031643
+    }
+  },
+  "lenient_salvaged": {
+    "PER": {
+      "precision": 0.35472370766488415,
+      "recall": 0.5037974683544304,
+      "f1": 0.41631799163179917,
+      "tp": 398,
+      "fp": 724,
+      "fn": 392,
+      "support": 790
+    },
+    "ORG": {
+      "precision": 0.24319868095630667,
+      "recall": 0.5619047619047619,
+      "f1": 0.33947065592635217,
+      "tp": 295,
+      "fp": 918,
+      "fn": 230,
+      "support": 525
+    },
+    "LOC": {
+      "precision": 0.29852320675105487,
+      "recall": 0.4609120521172638,
+      "f1": 0.3623559539052497,
+      "tp": 283,
+      "fp": 665,
+      "fn": 331,
+      "support": 614
+    },
+    "overall_micro": {
+      "precision": 0.2972890648796832,
+      "recall": 0.5059616381544841,
+      "f1": 0.37452033768227166,
+      "tp": 976,
+      "fp": 2307,
+      "fn": 953,
+      "support": 1929
+    },
+    "overall_macro": {
+      "precision": 0.2988151984574152,
+      "recall": 0.5088714274588187,
+      "f1": 0.37271486715446706
+    }
+  },
+  "json_validity": {
+    "n_outputs": 867,
+    "n_strict_valid": 821,
+    "n_invalid": 46,
+    "invalid_rate": 0.0531,
+    "error_code_counts": {
+      "json_syntax": 29,
+      "invalid_type": 17
+    },
+    "valid_outputs_with_empty_entities": 8,
+    "gold_rows_with_empty_entities": 124,
+    "predicted_entities_not_substring_of_sentence": 101,
+    "predicted_entities_total": 3205
+  },
+  "inference_cost": {
+    "total_generation_seconds": 289.06,
+    "avg_seconds_per_sentence": 0.3334,
+    "avg_prompt_tokens": 419.11,
+    "avg_generated_tokens": 59.85,
+    "avg_tokenizer_tokens_per_test_sentence_all_rows": 47.34,
+    "avg_tokenizer_tokens_per_nonempty_test_sentence": 47.51
+  },
+  "bootstrap_strict": {
+    "PER": {
+      "point": 0.41499472016895467,
+      "lo": 0.3734974629162863,
+      "hi": 0.4540606027531823
+    },
+    "ORG": {
+      "point": 0.3378299120234604,
+      "lo": 0.30422895395614247,
+      "hi": 0.3733861257091066
+    },
+    "LOC": {
+      "point": 0.3504885993485342,
+      "lo": 0.30200397320315003,
+      "hi": 0.39706369983261186
+    },
+    "micro_f1": {
+      "point": 0.3700818075574601,
+      "lo": 0.3442348835221661,
+      "hi": 0.39385321137113904
+    },
+    "micro_precision": {
+      "point": 0.296411856474259,
+      "lo": 0.272610765181433,
+      "hi": 0.31788056302611634
+    },
+    "micro_recall": {
+      "point": 0.4924831518921721,
+      "lo": 0.4572508516817574,
+      "hi": 0.5274338556168345
+    },
+    "_meta": {
+      "n_boot": 1000,
+      "seed": 12345,
+      "unit": "sentence"
+    }
+  },
+  "run": {
+    "name": "few_shot",
+    "model": "Qwen/Qwen3.5-0.8B",
+    "shots": [
+      {
+        "sentence": "इसे बाद में मीटर गेज अलीपुरद्वार - बामनहाट - गोलोकगंज रेलमार्ग पर बदल दिया गया ।",
+        "target": "{\"entities\":[{\"text\":\"अलीपुरद्वार\",\"type\":\"LOC\"},{\"text\":\"बामनहाट\",\"type\":\"LOC\"},{\"text\":\"गोलोकगंज\",\"type\":\"LOC\"}]}"
+      },
+      {
+        "sentence": "अंकिता को हालांकि फातमा तालिब सुलेमान अल नभानी को हराने में कड़ा संघर्ष करना पड़ा ।",
+        "target": "{\"entities\":[{\"text\":\"अंकिता\",\"type\":\"PER\"},{\"text\":\"फातमा तालिब सुलेमान अल नभानी\",\"type\":\"PER\"}]}"
+      },
+      {
+        "sentence": "मेष राशि - आपको कोई बड़ा ऑफर मिलने से धन लाभ होगा ।",
+        "target": "{\"entities\":[{\"text\":\"मेष\",\"type\":\"ORG\"}]}"
+      }
+    ],
+    "device": {
+      "device": "cuda",
+      "name": "Tesla T4",
+      "total_memory_gb": 15.64,
+      "bf16_supported": true,
+      "compute_capability": "7.5"
+    },
+    "wall_seconds_this_session": 290.3,
+    "config": {
+      "model": "Qwen/Qwen3.5-0.8B",
+      "test_file": "data/processed/test.jsonl",
+      "shot_pool": "data/processed/train_clean_20000.jsonl",
+      "runs": [
+        {
+          "name": "zero_shot",
+          "shots": 0
+        },
+        {
+          "name": "few_shot",
+          "shots": 3
+        }
+      ],
+      "shot_seed": 0,
+      "batch_size": 32,
+      "max_new_tokens": 192,
+      "output_dir": "results/baseline"
+    }
+  }
+}

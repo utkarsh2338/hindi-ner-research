@@ -1,0 +1,182 @@
+{
+  "strict": {
+    "PER": {
+      "precision": 0.8146718146718147,
+      "recall": 0.8012658227848102,
+      "f1": 0.8079132099553286,
+      "tp": 633,
+      "fp": 144,
+      "fn": 157,
+      "support": 790
+    },
+    "ORG": {
+      "precision": 0.6506849315068494,
+      "recall": 0.7238095238095238,
+      "f1": 0.6853020739404869,
+      "tp": 380,
+      "fp": 204,
+      "fn": 145,
+      "support": 525
+    },
+    "LOC": {
+      "precision": 0.7496318114874816,
+      "recall": 0.8289902280130294,
+      "f1": 0.7873163186388245,
+      "tp": 509,
+      "fp": 170,
+      "fn": 105,
+      "support": 614
+    },
+    "overall_micro": {
+      "precision": 0.746078431372549,
+      "recall": 0.7890098496630379,
+      "f1": 0.7669438145628622,
+      "tp": 1522,
+      "fp": 518,
+      "fn": 407,
+      "support": 1929
+    },
+    "overall_macro": {
+      "precision": 0.7383295192220486,
+      "recall": 0.7846885248691211,
+      "f1": 0.7601772008448799
+    }
+  },
+  "lenient_salvaged": {
+    "PER": {
+      "precision": 0.8146718146718147,
+      "recall": 0.8012658227848102,
+      "f1": 0.8079132099553286,
+      "tp": 633,
+      "fp": 144,
+      "fn": 157,
+      "support": 790
+    },
+    "ORG": {
+      "precision": 0.6506849315068494,
+      "recall": 0.7238095238095238,
+      "f1": 0.6853020739404869,
+      "tp": 380,
+      "fp": 204,
+      "fn": 145,
+      "support": 525
+    },
+    "LOC": {
+      "precision": 0.7496318114874816,
+      "recall": 0.8289902280130294,
+      "f1": 0.7873163186388245,
+      "tp": 509,
+      "fp": 170,
+      "fn": 105,
+      "support": 614
+    },
+    "overall_micro": {
+      "precision": 0.746078431372549,
+      "recall": 0.7890098496630379,
+      "f1": 0.7669438145628622,
+      "tp": 1522,
+      "fp": 518,
+      "fn": 407,
+      "support": 1929
+    },
+    "overall_macro": {
+      "precision": 0.7383295192220486,
+      "recall": 0.7846885248691211,
+      "f1": 0.7601772008448799
+    }
+  },
+  "json_validity": {
+    "n_outputs": 867,
+    "n_strict_valid": 863,
+    "n_invalid": 4,
+    "invalid_rate": 0.0046,
+    "error_code_counts": {
+      "json_syntax": 4
+    },
+    "valid_outputs_with_empty_entities": 74,
+    "gold_rows_with_empty_entities": 124,
+    "predicted_entities_not_substring_of_sentence": 4,
+    "predicted_entities_total": 2040
+  },
+  "inference_cost": {
+    "total_generation_seconds": 262.04,
+    "avg_seconds_per_sentence": 0.3022,
+    "avg_prompt_tokens": 164.11,
+    "avg_generated_tokens": 36.85,
+    "avg_tokenizer_tokens_per_test_sentence_all_rows": 47.34,
+    "avg_tokenizer_tokens_per_nonempty_test_sentence": 47.51
+  },
+  "bootstrap_strict": {
+    "PER": {
+      "point": 0.8079132099553286,
+      "lo": 0.7600379254297394,
+      "hi": 0.8509884677697668
+    },
+    "ORG": {
+      "point": 0.6853020739404869,
+      "lo": 0.6450303163542044,
+      "hi": 0.7279190688735974
+    },
+    "LOC": {
+      "point": 0.7873163186388245,
+      "lo": 0.7525896589658966,
+      "hi": 0.819822408615512
+    },
+    "micro_f1": {
+      "point": 0.7669438145628622,
+      "lo": 0.7400226545144473,
+      "hi": 0.7914710596084329
+    },
+    "micro_precision": {
+      "point": 0.746078431372549,
+      "lo": 0.719812437036218,
+      "hi": 0.7719507403545461
+    },
+    "micro_recall": {
+      "point": 0.7890098496630379,
+      "lo": 0.7496258951928134,
+      "hi": 0.822740961465268
+    },
+    "_meta": {
+      "n_boot": 1000,
+      "seed": 12345,
+      "unit": "sentence"
+    }
+  },
+  "run": {
+    "name": "unfiltered20k_seed42",
+    "selected_checkpoint": {
+      "checkpoint": "checkpoint-625",
+      "step": 625,
+      "val_micro_f1": 0.6923417441345727,
+      "val_invalid_rate": 0.006
+    },
+    "device": {
+      "device": "cuda",
+      "name": "Tesla T4",
+      "total_memory_gb": 15.64,
+      "bf16_supported": true,
+      "compute_capability": "7.5"
+    },
+    "train_meta": {
+      "seed": 42,
+      "train_file": "/kaggle/working/hindi-ner-research/data/processed/train_unfiltered_20000.jsonl",
+      "n_train_features": 19976,
+      "total_optimizer_steps": 625,
+      "effective_batch_size": 32,
+      "train_wall_seconds_this_session": 12369.3,
+      "device": {
+        "device": "cuda",
+        "name": "Tesla T4",
+        "total_memory_gb": 15.64,
+        "bf16_supported": true,
+        "compute_capability": "7.5"
+      },
+      "params": {
+        "trainable_params": 10822656,
+        "total_params": 763215680,
+        "bf16": true
+      }
+    }
+  }
+}

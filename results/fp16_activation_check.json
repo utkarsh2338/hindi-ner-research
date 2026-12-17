@@ -1,0 +1,21 @@
+{
+  "fp16_max": 65504.0,
+  "n_examples": 4,
+  "models": {
+    "Qwen/Qwen3.5-0.8B": {
+      "max_abs_hidden": 69.52995300292969,
+      "argmax_layer": 24,
+      "ratio_to_fp16_max": 0.001061461177988057
+    },
+    "unsloth/gemma-3-1b-it": {
+      "max_abs_hidden": 61040.00390625,
+      "argmax_layer": 23,
+      "ratio_to_fp16_max": 0.9318515496191072
+    },
+    "unsloth/Llama-3.2-1B-Instruct": {
+      "max_abs_hidden": 410.34503173828125,
+      "argmax_layer": 13,
+      "ratio_to_fp16_max": 0.006264427084426619
+    }
+  }
+}

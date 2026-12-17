@@ -1,0 +1,100 @@
+{
+  "method": {
+    "exact": "' '.join(tokens) byte-identical",
+    "normalised": "NFC, zero-width removed, nukta folded, punctuation/symbols removed, Latin lowercased, whitespace collapsed"
+  },
+  "within_split": {
+    "train": {
+      "exact": {
+        "rows": 985787,
+        "unique": 963174,
+        "duplicate_groups": 20128,
+        "rows_in_duplicate_groups": 42741,
+        "redundant_rows": 22613
+      },
+      "normalised": {
+        "rows": 985787,
+        "unique": 927005,
+        "duplicate_groups": 52715,
+        "rows_in_duplicate_groups": 111497,
+        "redundant_rows": 58782
+      },
+      "conflicting_label_groups_exact": 0
+    },
+    "validation": {
+      "exact": {
+        "rows": 13460,
+        "unique": 13455,
+        "duplicate_groups": 5,
+        "rows_in_duplicate_groups": 10,
+        "redundant_rows": 5
+      },
+      "normalised": {
+        "rows": 13460,
+        "unique": 13448,
+        "duplicate_groups": 12,
+        "rows_in_duplicate_groups": 24,
+        "redundant_rows": 12
+      },
+      "conflicting_label_groups_exact": 0
+    },
+    "test": {
+      "exact": {
+        "rows": 864,
+        "unique": 863,
+        "duplicate_groups": 1,
+        "rows_in_duplicate_groups": 2,
+        "redundant_rows": 1
+      },
+      "normalised": {
+        "rows": 864,
+        "unique": 862,
+        "duplicate_groups": 2,
+        "rows_in_duplicate_groups": 4,
+        "redundant_rows": 2
+      },
+      "conflicting_label_groups_exact": 0
+    }
+  },
+  "cross_split": {
+    "validation__test": {
+      "exact": {
+        "rows_in_first_split": 357,
+        "unique_keys": 357
+      },
+      "normalised": {
+        "rows_in_first_split": 359,
+        "unique_keys": 359
+      },
+      "test_side_rows_affected": {
+        "rows_in_first_split": 359,
+        "unique_keys": 359
+      }
+    },
+    "train__test": {
+      "exact": {
+        "rows_in_first_split": 20,
+        "unique_keys": 16
+      },
+      "normalised": {
+        "rows_in_first_split": 48,
+        "unique_keys": 40
+      },
+      "test_side_rows_affected": {
+        "rows_in_first_split": 41,
+        "unique_keys": 40
+      }
+    },
+    "train__validation": {
+      "exact": {
+        "rows_in_first_split": 690,
+        "unique_keys": 559
+      },
+      "normalised": {
+        "rows_in_first_split": 1878,
+        "unique_keys": 1554
+      },
+      "test_side_rows_affected": null
+    }
+  }
+}

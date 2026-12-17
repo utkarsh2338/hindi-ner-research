@@ -1,0 +1,36 @@
+# Part 3: LoRA fine-tuning. Values below are the ones used for every reported run.
+model: Qwen/Qwen3.5-0.8B
+quantization: none            # "4bit" switches to QLoRA (NF4); not needed for a 0.75B model on a 15 GB T4
+lora:
+  r: 16
+  alpha: 32                   # scaling alpha/r = 2
+  dropout: 0.05
+  target_modules: all-linear  # every nn.Linear except lm_head (attention, linear-attention, MLP)
+max_seq_len: 512              # longest train example is well below this; longer rows are dropped and counted
+epochs: 1
+learning_rate: 2.0e-4
+lr_scheduler: cosine
+warmup_ratio: 0.03
+weight_decay: 0.01
+max_grad_norm: 1.0
+per_device_batch_size: 4
+gradient_accumulation_steps: 8  # effective batch 32 (8x4 OOM-ed on a T4 with full-sequence logits)
+gradient_checkpointing: true
+optim: adamw_torch
+eval_steps: 125               # 125 steps x 32 = every 4,000 examples => learning curve by examples seen
+logging_steps: 10
+val_loss_file: data/processed/validation_clean.jsonl
+val_loss_rows: 1000
+val_select_file: data/processed/validation_select_500.jsonl
+max_new_tokens: 192
+output_root: outputs          # in Colab this is symlinked to Google Drive
+runs:
+  - name: clean20k_seed42
+    train_file: data/processed/train_clean_20000.jsonl
+    seed: 42
+  - name: unfiltered20k_seed42      # ablation: only the data-cleaning decision changes
+    train_file: data/processed/train_unfiltered_20000.jsonl
+    seed: 42
+  - name: clean20k_seed1234         # second seed for variance
+    train_file: data/processed/train_clean_20000.jsonl
+    seed: 1234

@@ -1,0 +1,287 @@
+{
+  "train": [
+    {
+      "rule": "R0_malformed",
+      "description": "Drop rows with empty tokens, token/tag length mismatch, blank tokens or unknown tags.",
+      "reason": "Cannot be converted to a faithful sentence/label pair.",
+      "rows_before": 985787,
+      "rows_affected": 0,
+      "rows_remaining": 985787,
+      "examples": []
+    },
+    {
+      "rule": "R1_leakage",
+      "description": "Drop train rows whose exact or normalised sentence occurs in test or validation.",
+      "reason": "Prevents test leakage and keeps validation a true held-out set for checkpoint selection.",
+      "rows_before": 985787,
+      "rows_affected": 1880,
+      "rows_remaining": 983907,
+      "examples": [
+        {
+          "id": "train-184",
+          "before": "ब्रिटेन/B-LOC के प्रधानमंत्री के साथ द्विपक्षीय वार्ता की ।",
+          "after": "<row removed>"
+        },
+        {
+          "id": "train-231",
+          "before": "मध्य/B-LOC प्रदेश/I-LOC के मुख्यमंत्री शिवराज/B-PER सिंह/I-PER चौहान/I-PER ने इस घटना पर दुख व्यक्त किया है",
+          "after": "<row removed>"
+        },
+        {
+          "id": "train-1069",
+          "before": "स्वास्थ्य/B-ORG एवं/I-ORG परिवार/I-ORG कल्याण/I-ORG मंत्रालय/I-ORG की सचिव सुश्री प्रीति/B-PER सूदन/I-PER ने कहा , हम रूटीन टीकाकरण ( आरआई/B-ORG ) कार्यक्रम के लिए माननीय मंत्री के पोलियो कार्यक्रम के जुनून का अनुकरण करने की कोशिश कर रहे हैं ।",
+          "after": "<row removed>"
+        }
+      ]
+    },
+    {
+      "rule": "R2_duplicates",
+      "description": "Drop repeated sentences (normalised key), keeping the first occurrence.",
+      "reason": "Duplicates waste the fixed training budget and over-weight a few sentences.",
+      "rows_before": 983907,
+      "rows_affected": 58458,
+      "rows_remaining": 925449,
+      "examples": [
+        {
+          "id": "train-3010",
+          "before": "कांग्रेस/B-ORG ने 182 सदस्यीय विधानसभा में 77 सीटें जीतीं",
+          "after": "<row removed>"
+        },
+        {
+          "id": "train-3862",
+          "before": "साथ ही भारतीय/B-ORG रेलवे/I-ORG , सीबीएसई/B-ORG और आईसीएसई/B-ORG के स्कूल भी इसमें शामिल होंगे",
+          "after": "<row removed>"
+        },
+        {
+          "id": "train-3973",
+          "before": "उन्होंने कहा , \" मैं एक वेब सीरीज करने की कोशिश में हूं , जो इंदिरा/B-PER गांधीजी/I-PER के जीवन पर आधारित है ।",
+          "after": "<row removed>"
+        }
+      ]
+    },
+    {
+      "rule": "R3_bio_repair",
+      "description": "Rewrite I-X that does not follow B-X/I-X as B-X (row kept).",
+      "reason": "Makes training targets BIO-valid; entity spans are identical to the conlleval reading used by the scorer, so no information is lost.",
+      "rows_before": 925449,
+      "rows_affected": 3615,
+      "rows_remaining": 925449,
+      "examples": [
+        {
+          "id": "train-49",
+          "before": "इस्लामिक/B-ORG स्टेट और अलकायदा/B-ORG ने/I-ORG बांग्लादेश/B-LOC में/I-ORG कुछ/I-ORG हमलों/I-ORG की/I-ORG जिम्मेदारी/I-ORG ली/I-ORG है/I-ORG ,/I-ORG हालांकि/I-ORG सरकार/I-ORG बांग्लादेश/B-LOC में/I-ORG उनकी/I-ORG मौजूदगी/I-ORG से/I-ORG इंकार/I-ORG करती/I-ORG रही है ।",
+          "after": "इस्लामिक/B-ORG स्टेट और अलकायदा/B-ORG ने/I-ORG बांग्लादेश/B-LOC में/B-ORG कुछ/I-ORG हमलों/I-ORG की/I-ORG जिम्मेदारी/I-ORG ली/I-ORG है/I-ORG ,/I-ORG हालांकि/I-ORG सरकार/I-ORG बांग्लादेश/B-LOC में/B-ORG उनकी/I-ORG मौजूदगी/I-ORG से/I-ORG इंकार/I-ORG करती/I-ORG रही है ।"
+        },
+        {
+          "id": "train-334",
+          "before": "पीएम अहमदाबाद/B-LOC स्थित जायडस/B-LOC बॉयोटेक/I-LOC पार्क/I-LOC , पुणे/B-LOC स्थित सीरम/B-ORG इंस्टीट्यूट/I-ORG और/I-ORG हैदराबाद/B-LOC स्थित/I-ORG भारत/I-ORG बॉयोटेक गए .",
+          "after": "पीएम अहमदाबाद/B-LOC स्थित जायडस/B-LOC बॉयोटेक/I-LOC पार्क/I-LOC , पुणे/B-LOC स्थित सीरम/B-ORG इंस्टीट्यूट/I-ORG और/I-ORG हैदराबाद/B-LOC स्थित/B-ORG भारत/I-ORG बॉयोटेक गए ."
+        },
+        {
+          "id": "train-483",
+          "before": "जितेन्द्र/B-PER सिंह/I-PER और श्री गंगाराम/B-PER अहीर/I-PER ने हमले में मारे गए लोगों के/B-ORG परिजनों/I-ORG और/I-ORG घायल/I-ORG के/I-ORG लिए/I-ORG व्यक्तियों/I-ORG जम्मू/I-ORG -/I-ORG कश्मीर/I-ORG ,/I-ORG गुजरात/B-LOC तथा/I-ORG महाराष्ट्र/B-LOC सरकार/I-ORG और श्रीअमरनाथ/B-ORG श्राइन/I-ORG बोर्ड/I-ORG द्वारा घोषित वित्तीय सहायता के प्रति आभार व्यक्त किया ।",
+          "after": "जितेन्द्र/B-PER सिंह/I-PER और श्री गंगाराम/B-PER अहीर/I-PER ने हमले में मारे गए लोगों के/B-ORG परिजनों/I-ORG और/I-ORG घायल/I-ORG के/I-ORG लिए/I-ORG व्यक्तियों/I-ORG जम्मू/I-ORG -/I-ORG कश्मीर/I-ORG ,/I-ORG गुजरात/B-LOC तथा/B-ORG महाराष्ट्र/B-LOC सरकार/B-ORG और श्रीअमरनाथ/B-ORG श्राइन/I-ORG बोर्ड/I-ORG द्वारा घोषित वित्तीय सहायता के प्रति आभार व्यक्त किया ।"
+        }
+      ]
+    },
+    {
+      "rule": "R4_span_trim",
+      "description": "Strip punctuation, case markers/function words and pronouns from entity edges and leading honorifics (श्री, श्रीमती, डॉ ...); spans that become empty are relabelled O (row kept).",
+      "reason": "Projection from English aligns names onto adjacent postpositions and onto pronouns (e.g. 'उन्होंने' tagged PER 1,605 times). CoNLL-2003 guidelines exclude titles and function words.",
+      "rows_before": 925449,
+      "rows_affected": 44021,
+      "rows_remaining": 925449,
+      "examples": [
+        {
+          "id": "train-2",
+          "before": "जाने - माने वैज्ञानिक सिवान/B-PER के/I-PER . को भारतीय/B-ORG अंतरिक्ष/I-ORG अनुसंधान/I-ORG संगठन/I-ORG ( इसरो ) का अध्यक्ष नियुक्त किया गया है ।",
+          "after": "जाने - माने वैज्ञानिक सिवान/B-PER के . को भारतीय/B-ORG अंतरिक्ष/I-ORG अनुसंधान/I-ORG संगठन/I-ORG ( इसरो ) का अध्यक्ष नियुक्त किया गया है ।"
+        },
+        {
+          "id": "train-11",
+          "before": "वाणिज्य और उद्योग मंत्री श्री/B-PER पीयूष/I-PER गोयल/I-PER ने कहा कि यह एक वास्तविक एकल खिड़की प्रणाली होगी और इसके तहत सभी संबंधित राज्य सरकारों और केंद्रीय/B-ORG मंत्रालयों/I-ORG को बोर्ड में लिया जा रहा है ।",
+          "after": "वाणिज्य और उद्योग मंत्री श्री पीयूष/B-PER गोयल/I-PER ने कहा कि यह एक वास्तविक एकल खिड़की प्रणाली होगी और इसके तहत सभी संबंधित राज्य सरकारों और केंद्रीय/B-ORG मंत्रालयों/I-ORG को बोर्ड में लिया जा रहा है ।"
+        },
+        {
+          "id": "train-49",
+          "before": "इस्लामिक/B-ORG स्टेट और अलकायदा/B-ORG ने/I-ORG बांग्लादेश/B-LOC में/B-ORG कुछ/I-ORG हमलों/I-ORG की/I-ORG जिम्मेदारी/I-ORG ली/I-ORG है/I-ORG ,/I-ORG हालांकि/I-ORG सरकार/I-ORG बांग्लादेश/B-LOC में/B-ORG उनकी/I-ORG मौजूदगी/I-ORG से/I-ORG इंकार/I-ORG करती/I-ORG रही है ।",
+          "after": "इस्लामिक/B-ORG स्टेट और अलकायदा/B-ORG ने बांग्लादेश/B-LOC में कुछ/B-ORG हमलों/I-ORG की/I-ORG जिम्मेदारी/I-ORG ली/I-ORG है/I-ORG ,/I-ORG हालांकि/I-ORG सरकार/I-ORG बांग्लादेश/B-LOC में उनकी मौजूदगी/B-ORG से/I-ORG इंकार/I-ORG करती/I-ORG रही है ।"
+        }
+      ],
+      "spans_removed": 7588,
+      "spans_trimmed": 46839
+    },
+    {
+      "rule": "R5_runaway_span",
+      "description": "Drop rows containing an entity span longer than 10 tokens or containing a clause-level word (ने, को, से, में, पर, है, था, कि, pronouns) or a comma/bracket/danda inside it.",
+      "reason": "Alignment failures make a label run across the rest of the clause; the true span is unknown, so the row is removed rather than guessed.",
+      "rows_before": 925449,
+      "rows_affected": 27712,
+      "rows_remaining": 897737,
+      "examples": [
+        {
+          "id": "train-28",
+          "before": "मानव/B-ORG संसाधन/I-ORG विकास/I-ORG मंत्रालय/I-ORG एक भारत , श्रेष्ठ भारत की भावना के प्रसार तथा युवाओं को मौलिक कर्तव्यों के बारे में जागरूक बनाने के लिए पंजाब/B-LOC केंद्रीय/B-ORG विश्वविद्यालय/I-ORG के/I-ORG ईबीएसबी/I-ORG क्लब/I-ORG ने ए रिमाइंडर ऑन फंडामेंटल ड्यूटीज पर एक लघु वीडियो लॉन्च किया 28विभिन्न राज्यों के 28 छात्रों ने भाग लिया और मौलिक कर्तव्यों का अनुवाद अपने - अपने राज्यों की क्षेत्रीय भाषाओं में किया युवाओं को मौलिक कर्तव्यों के बारे में जागरूक बनाने के लिएपंजाब/B-LOC केंद्रीय/B-ORG विश्वविद्यालय/I-ORG ,/I-ORG बठिंडा/I-ORG ( सीयूपीबी/B-ORG ) ने ए रिमाइंडर ऑन फंडामेंटल ड्यूटीज शीर्षक से एक लघु वीडियो जारी किया है ।",
+          "after": "<row removed>"
+        },
+        {
+          "id": "train-29",
+          "before": "नाबातियन साम्राज्य ( अरबीः المملكة النبطية/B-LOC )/I-LOC ,/I-LOC जिसे/I-LOC नाबाते/B-LOC (/I-LOC //I-LOC ˌnæbətiːə/I-LOC //I-LOC )/I-LOC भी/I-LOC नामित/I-LOC किया/I-LOC गया/I-LOC था , शास्त्रीय पुरातनता के दौरान अरबनाबातियों की राजनीतिक स्थिति थी ।",
+          "after": "<row removed>"
+        },
+        {
+          "id": "train-43",
+          "before": "महेन्द्रगढ़/B-LOC ,/I-LOC 7/I-LOC अक्तूबर/I-LOC (/I-LOC निस/I-LOC )",
+          "after": "<row removed>"
+        }
+      ]
+    },
+    {
+      "rule": "R6_non_hindi",
+      "description": "Drop rows where fewer than 50% of letters are Devanagari.",
+      "reason": "Mis-aligned or untranslated (English/Urdu) sentences are off-task for Hindi NER.",
+      "rows_before": 897737,
+      "rows_affected": 761,
+      "rows_remaining": 896976,
+      "examples": [
+        {
+          "id": "train-77",
+          "before": "Neogen/B-ORG Chem/I-ORG 26 अप्रैल 2019 41 215 358 66 .",
+          "after": "<row removed>"
+        },
+        {
+          "id": "train-336",
+          "before": "तीनों तसवीरेंः © Bettmann/B-PER / CORBIS/B-LOC",
+          "after": "<row removed>"
+        },
+        {
+          "id": "train-2559",
+          "before": "Redmi/B-ORG Note 9 Pro के ऑफर्स\\\\xa0",
+          "after": "<row removed>"
+        }
+      ]
+    },
+    {
+      "rule": "R7_type_outlier",
+      "description": "Drop rows containing an entity string seen >= 50 times in train whose label in this row is a type used for < 5% of its occurrences.",
+      "reason": "Frequent strings with a near-unanimous type (e.g. 'मोदी' PER 98.8%) labelled otherwise are almost always projection errors. Rare strings are never touched, so rare entities are not removed; genuinely ambiguous strings (majority share < 95%) are kept.",
+      "rows_before": 896976,
+      "rows_affected": 9506,
+      "rows_remaining": 887470,
+      "examples": [
+        {
+          "id": "train-60",
+          "before": "संघ/B-LOC लोक/I-LOC सेवा/I-LOC आयोग/I-LOC द्वारा दिसंबर , 2010 में आयोजित विशेष वर्ग रेलवे एप्रैंटिस परीक्षा , 2010 की लिखित परीक्षा के परिणाम के आधार पर निम्नवर्णित रोल नंबर वाले उम्मीदवार साक्षात्कार / व्यक्तित्व परीक्षा में शामिल होने के लिए उत्तीर्ण पाए गए हैं ।",
+          "after": "<row removed>"
+        },
+        {
+          "id": "train-99",
+          "before": "केंद्र/B-ORG ने उत्तर/B-LOC प्रदेश/I-LOC सरकार से घटना पर रिपोर्ट मांगी है तथा केंद्रीय/B-ORG गृहमंत्री राजनाथ/B-PER सिंह/I-PER ने मुख्यमंत्री/B-LOC से बात की और उन्हें सभी आवश्यक मदद मुहैया कराने का आश्वासन दिया ।",
+          "after": "<row removed>"
+        },
+        {
+          "id": "train-309",
+          "before": "भारत/B-LOC के राष्ट्रपति गांधी/B-LOC शांति पुरस्कार 2013 प्रदान करेंगे , राष्ट्रपति/B-PER भवन : 14.07.2014",
+          "after": "<row removed>"
+        }
+      ],
+      "outlier_string_type_pairs": 2247
+    },
+    {
+      "rule": "R8_missed_entity",
+      "description": "Drop rows where a single-token string labelled as an entity in >= 90% of its >= 100 train occurrences appears with tag O.",
+      "reason": "Incomplete annotation teaches the model to skip entities (false negatives in the labels).",
+      "rows_before": 887470,
+      "rows_affected": 2641,
+      "rows_remaining": 884829,
+      "examples": [
+        {
+          "id": "train-1026",
+          "before": "बीसीसीआई/B-ORG का काम देख रही प्रशासकों/B-ORG की/I-ORG समिति/I-ORG ( सीओए ) के चेयरमैन विनोद/B-PER राय/I-PER ने PTI से कहा , ' हमने हार्दिक/B-PER पंड्या/I-PER और राहुल/B-PER को उनकी टिप्पणियों के लिए कारण बताओ नोटिस भेजा है .",
+          "after": "<row removed>"
+        },
+        {
+          "id": "train-1171",
+          "before": "जी हाँ , इस्राएल का , दसवीं विपत्ति और लाल/B-LOC समुद्र/I-LOC दोनों से बच निकलना , एक उद्धार था ।",
+          "after": "<row removed>"
+        },
+        {
+          "id": "train-1490",
+          "before": "संगठित प्लेसमेंट रिपोर्ट तैयार करने वाले बिजनेस स्कूलों में से गाजियाबाद के इंस्टीट्यूट/B-ORG ऑफ/I-ORG मैनेजमेंट/I-ORG ऐंड/I-ORG टेक्नोलॉजी/I-ORG ( आईएमटी/B-ORG ) , मुंबई के एस/B-ORG पी/I-ORG जैन/I-ORG इंस्टीट्यूट/I-ORG ऑफ/I-ORG मैनेजमेंट/I-ORG ऐंड/I-ORG रिसर्च/I-ORG ( एसपीजेआईएमआर/B-ORG ) समेत आईआईएम/B-ORG -/I-ORG कलकत्ता/I-ORG , आईआईएम/B-ORG -/I-ORG इंदौर/I-ORG और आईआईएम/B-ORG -/I-ORG लखनऊ/I-ORG आदि शामिल हैं ।",
+          "after": "<row removed>"
+        }
+      ],
+      "reliable_strings": 124
+    }
+  ],
+  "validation": [
+    {
+      "rule": "V0_malformed",
+      "description": "As R0.",
+      "reason": "As R0.",
+      "rows_before": 13460,
+      "rows_affected": 0,
+      "rows_remaining": 13460,
+      "examples": []
+    },
+    {
+      "rule": "V1_test_overlap",
+      "description": "Drop validation rows whose exact or normalised sentence occurs in test.",
+      "reason": "Checkpoint selection on test sentences would leak test information.",
+      "rows_before": 13460,
+      "rows_affected": 359,
+      "rows_remaining": 13101,
+      "examples": [
+        {
+          "id": "validation-0",
+          "before": "गुजरात/B-ORG हाईकोर्ट/I-ORG ने मंगलवार को कांग्रेस/B-ORG नेता अहमद/B-PER पटेल/I-PER पर 5 हजार रुपये का जुर्माना लगा दिया जब उनके वकील ने 2017 में राज्यसभा चुनाव से पहले दिये गए विधायकों के बयानों की सीडी/B-ORG पेश करने के लिए एक गवाह को अनुमति देने की मांग की ।",
+          "after": "<row removed>"
+        },
+        {
+          "id": "validation-1",
+          "before": "शाहरुख/B-PER खान/I-PER इन दिनों अपनी आगामी फिल्म जीरो की शूटिंग में व्यस्त हैं ।",
+          "after": "<row removed>"
+        },
+        {
+          "id": "validation-2",
+          "before": "परिणीति/B-PER ने कहा कि दर्शक इस फिल्म में उन्हें एक अलग अवतार में देखेंगे ।",
+          "after": "<row removed>"
+        }
+      ]
+    },
+    {
+      "rule": "V2_duplicates",
+      "description": "As R2.",
+      "reason": "As R2.",
+      "rows_before": 13101,
+      "rows_affected": 12,
+      "rows_remaining": 13089,
+      "examples": [
+        {
+          "id": "validation-1152",
+          "before": "\" तरन/B-PER आदर्श/I-PER ने टिप्पणी की , \" \" शाहिद/B-PER ने \" \" जब वी मेट \" \" में अपने कैरियर का सर्वश्रेष्ठ प्रदर्शन किया है । . करीना/B-PER भी शीर्ष पर है । \"",
+          "after": "<row removed>"
+        },
+        {
+          "id": "validation-6292",
+          "before": "भारत/B-LOC ऐतिहासिक रूप से कम कार्बन फुटप्रिंट वाला देश होने के बावजूद जलवायु परिवर्तन की वैश्विक लड़ाई में सक्रिय भूमिका निभा रहा है",
+          "after": "<row removed>"
+        },
+        {
+          "id": "validation-8690",
+          "before": "ताजा पत्र को लिखने वाले लोगों में पद्मश्री सम्मानित इतिहासकार विष्णु/B-PER पांड्या/I-PER , सौराष्ट्र/B-PER यूनिवर्सिटी/I-PER के/I-PER वाइस/I-PER चांसलर/I-PER रहे/I-PER कमलेश/I-PER जोशीपुरा/I-PER और/I-PER कल्पक/I-PER त्रिवेदी/I-PER , पद्मश्री से सम्मानित कैंसर सर्जन/B-PER देवेंद्र/I-PER पटेल/I-PER , वरिष्ठ पत्रकार तरुण/B-PER दात्तानी/I-PER और मशहूर नृत्यांगना स्मिता/B-PER शास्त्री/I-PER का नाम शामिल है ।",
+          "after": "<row removed>"
+        }
+      ]
+    },
+    {
+      "rule": "V3_bio_repair",
+      "description": "As R3.",
+      "reason": "As R3.",
+      "rows_before": 13089,
+      "rows_affected": 56,
+      "rows_remaining": 13089,
+      "examples": []
+    }
+  ]
+}

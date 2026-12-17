@@ -1,0 +1,182 @@
+{
+  "strict": {
+    "PER": {
+      "precision": 0.725,
+      "recall": 0.07341772151898734,
+      "f1": 0.13333333333333333,
+      "tp": 58,
+      "fp": 22,
+      "fn": 732,
+      "support": 790
+    },
+    "ORG": {
+      "precision": 0.375,
+      "recall": 0.02857142857142857,
+      "f1": 0.05309734513274336,
+      "tp": 15,
+      "fp": 25,
+      "fn": 510,
+      "support": 525
+    },
+    "LOC": {
+      "precision": 0.42105263157894735,
+      "recall": 0.026058631921824105,
+      "f1": 0.04907975460122699,
+      "tp": 16,
+      "fp": 22,
+      "fn": 598,
+      "support": 614
+    },
+    "overall_micro": {
+      "precision": 0.5632911392405063,
+      "recall": 0.04613789528252981,
+      "f1": 0.08528988979396264,
+      "tp": 89,
+      "fp": 69,
+      "fn": 1840,
+      "support": 1929
+    },
+    "overall_macro": {
+      "precision": 0.5070175438596491,
+      "recall": 0.042682594004080004,
+      "f1": 0.07850347768910122
+    }
+  },
+  "lenient_salvaged": {
+    "PER": {
+      "precision": 0.42011834319526625,
+      "recall": 0.08987341772151898,
+      "f1": 0.14807090719499477,
+      "tp": 71,
+      "fp": 98,
+      "fn": 719,
+      "support": 790
+    },
+    "ORG": {
+      "precision": 0.27184466019417475,
+      "recall": 0.05333333333333334,
+      "f1": 0.08917197452229299,
+      "tp": 28,
+      "fp": 75,
+      "fn": 497,
+      "support": 525
+    },
+    "LOC": {
+      "precision": 0.21951219512195122,
+      "recall": 0.05863192182410423,
+      "f1": 0.09254498714652956,
+      "tp": 36,
+      "fp": 128,
+      "fn": 578,
+      "support": 614
+    },
+    "overall_micro": {
+      "precision": 0.30963302752293576,
+      "recall": 0.06998444790046657,
+      "f1": 0.11416490486257928,
+      "tp": 135,
+      "fp": 301,
+      "fn": 1794,
+      "support": 1929
+    },
+    "overall_macro": {
+      "precision": 0.30382506617046406,
+      "recall": 0.06727955762631885,
+      "f1": 0.10992928962127245
+    }
+  },
+  "json_validity": {
+    "n_outputs": 867,
+    "n_strict_valid": 86,
+    "n_invalid": 781,
+    "invalid_rate": 0.9008,
+    "error_code_counts": {
+      "markdown_fence": 758,
+      "top_level_not_object": 631,
+      "extra_text": 12,
+      "missing_entities_key": 11,
+      "json_syntax": 15,
+      "invalid_type": 3,
+      "missing_type": 2
+    },
+    "valid_outputs_with_empty_entities": 23,
+    "gold_rows_with_empty_entities": 124,
+    "predicted_entities_not_substring_of_sentence": 7,
+    "predicted_entities_total": 158
+  },
+  "inference_cost": {
+    "total_generation_seconds": 3864.59,
+    "avg_seconds_per_sentence": 4.4574,
+    "avg_prompt_tokens": 164.11,
+    "avg_generated_tokens": 48.77,
+    "avg_tokenizer_tokens_per_test_sentence_all_rows": 47.34,
+    "avg_tokenizer_tokens_per_nonempty_test_sentence": 47.51
+  },
+  "bootstrap_strict": {
+    "PER": {
+      "point": 0.13333333333333333,
+      "lo": 0.09121935945078902,
+      "hi": 0.18056078601776746
+    },
+    "ORG": {
+      "point": 0.05309734513274336,
+      "lo": 0.022217125382262996,
+      "hi": 0.08914198546551488
+    },
+    "LOC": {
+      "point": 0.04907975460122699,
+      "lo": 0.02446111374473662,
+      "hi": 0.07645821731101796
+    },
+    "micro_f1": {
+      "point": 0.08528988979396264,
+      "lo": 0.06169752537813527,
+      "hi": 0.11138418169421178
+    },
+    "micro_precision": {
+      "point": 0.5632911392405063,
+      "lo": 0.4716981132075472,
+      "hi": 0.6585365853658537
+    },
+    "micro_recall": {
+      "point": 0.04613789528252981,
+      "lo": 0.032692716251394374,
+      "hi": 0.061131212356028315
+    },
+    "_meta": {
+      "n_boot": 1000,
+      "seed": 12345,
+      "unit": "sentence"
+    }
+  },
+  "run": {
+    "name": "zero_shot",
+    "model": "Qwen/Qwen3.5-0.8B",
+    "shots": null,
+    "device": {
+      "device": "cpu",
+      "name": "CPU",
+      "threads": 4
+    },
+    "wall_seconds_this_session": 3865.1,
+    "config": {
+      "model": "Qwen/Qwen3.5-0.8B",
+      "test_file": "data/processed/test.jsonl",
+      "shot_pool": "data/processed/train_clean_20000.jsonl",
+      "runs": [
+        {
+          "name": "zero_shot",
+          "shots": 0
+        },
+        {
+          "name": "few_shot",
+          "shots": 3
+        }
+      ],
+      "shot_seed": 0,
+      "batch_size": 8,
+      "max_new_tokens": 192,
+      "output_dir": "results/baseline"
+    }
+  }
+}

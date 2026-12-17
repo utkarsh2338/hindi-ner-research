@@ -1,0 +1,91 @@
+{
+  "n_pairs": 359,
+  "pairs_with_identical_tokens": 357,
+  "silver_raw_vs_gold": {
+    "PER": {
+      "precision": 0.7941176470588235,
+      "recall": 0.7777777777777778,
+      "f1": 0.7858627858627859,
+      "tp": 189,
+      "fp": 49,
+      "fn": 54,
+      "support": 243
+    },
+    "ORG": {
+      "precision": 0.652014652014652,
+      "recall": 0.7447698744769874,
+      "f1": 0.6953125,
+      "tp": 178,
+      "fp": 95,
+      "fn": 61,
+      "support": 239
+    },
+    "LOC": {
+      "precision": 0.8351254480286738,
+      "recall": 0.8175438596491228,
+      "f1": 0.8262411347517731,
+      "tp": 233,
+      "fp": 46,
+      "fn": 52,
+      "support": 285
+    },
+    "overall_micro": {
+      "precision": 0.759493670886076,
+      "recall": 0.7822685788787483,
+      "f1": 0.7707129094412332,
+      "tp": 600,
+      "fp": 190,
+      "fn": 167,
+      "support": 767
+    },
+    "overall_macro": {
+      "precision": 0.7604192490340497,
+      "recall": 0.7800305039679626,
+      "f1": 0.7691388068715197
+    }
+  },
+  "silver_after_R3_R4_vs_gold": {
+    "PER": {
+      "precision": 0.8059071729957806,
+      "recall": 0.7860082304526749,
+      "f1": 0.7958333333333334,
+      "tp": 191,
+      "fp": 46,
+      "fn": 52,
+      "support": 243
+    },
+    "ORG": {
+      "precision": 0.6666666666666666,
+      "recall": 0.7615062761506276,
+      "f1": 0.7109375,
+      "tp": 182,
+      "fp": 91,
+      "fn": 57,
+      "support": 239
+    },
+    "LOC": {
+      "precision": 0.8351254480286738,
+      "recall": 0.8175438596491228,
+      "f1": 0.8262411347517731,
+      "tp": 233,
+      "fp": 46,
+      "fn": 52,
+      "support": 285
+    },
+    "overall_micro": {
+      "precision": 0.7680608365019012,
+      "recall": 0.7900912646675359,
+      "f1": 0.7789203084832904,
+      "tp": 606,
+      "fp": 183,
+      "fn": 161,
+      "support": 767
+    },
+    "overall_macro": {
+      "precision": 0.7692330958970404,
+      "recall": 0.7883527887508084,
+      "f1": 0.7776706560283687
+    }
+  },
+  "note": "diagnostic only; computed after rules were frozen; not used for any decision"
+}

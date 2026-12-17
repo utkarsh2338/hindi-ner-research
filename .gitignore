@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+*.token
+data/raw/
+data/processed/train_clean_full.jsonl
+outputs/
+results_bundle.zip
+.ipynb_checkpoints/
+.pytest_cache/
+.cache/

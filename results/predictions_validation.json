@@ -1,0 +1,7 @@
+{
+  "path": "/kaggle/working/hindi-ner-research/results/predictions.jsonl",
+  "lines": 867,
+  "expected": 867,
+  "ok": true,
+  "problems": []
+}

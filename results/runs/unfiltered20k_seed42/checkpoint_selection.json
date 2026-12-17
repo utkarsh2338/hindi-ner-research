@@ -1,0 +1,42 @@
+{
+  "criterion": "strict micro-F1 on validation_select (validation only, never test)",
+  "val_file": "/kaggle/working/hindi-ner-research/data/processed/validation_select_500.jsonl",
+  "checkpoints": [
+    {
+      "checkpoint": "checkpoint-125",
+      "step": 125,
+      "val_micro_f1": 0.6344705361098804,
+      "val_invalid_rate": 0.01
+    },
+    {
+      "checkpoint": "checkpoint-250",
+      "step": 250,
+      "val_micro_f1": 0.6483469300128811,
+      "val_invalid_rate": 0.006
+    },
+    {
+      "checkpoint": "checkpoint-375",
+      "step": 375,
+      "val_micro_f1": 0.6820234869015357,
+      "val_invalid_rate": 0.008
+    },
+    {
+      "checkpoint": "checkpoint-500",
+      "step": 500,
+      "val_micro_f1": 0.6851851851851851,
+      "val_invalid_rate": 0.008
+    },
+    {
+      "checkpoint": "checkpoint-625",
+      "step": 625,
+      "val_micro_f1": 0.6923417441345727,
+      "val_invalid_rate": 0.006
+    }
+  ],
+  "best": {
+    "checkpoint": "checkpoint-625",
+    "step": 625,
+    "val_micro_f1": 0.6923417441345727,
+    "val_invalid_rate": 0.006
+  }
+}
