@@ -11,7 +11,7 @@ the machine-generated training labels.
 
 | Resource | Link |
 |---|---|
-| Code | GitHub: _pending (repository to be published)_ |
+| Code | GitHub: https://github.com/utkarsh2338/hindi-ner-research |
 | Processed dataset | https://huggingface.co/datasets/shukla14/naamapadam-hi-ner-json-cleaned (published from the Kaggle notebook, 2026-12-17) |
 | Fine-tuned adapter | https://huggingface.co/shukla14/qwen3.5-0.8b-hindi-ner-lora (run `clean20k_seed42`, checkpoint 625) |
 | Predictions | `results/predictions.jsonl` (867 lines, one per test row in original order, validated) |
